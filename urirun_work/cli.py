@@ -2,8 +2,19 @@
 """urirun-work CLI: ready / lanes / run (spawn koru workers) over the planfile queue."""
 from __future__ import annotations
 import argparse, json, os, shutil, subprocess
+from importlib import metadata
 from pathlib import Path
 from . import scheduler, workers
+
+
+def _package_version() -> str:
+    try:
+        return metadata.version("urirun-work")
+    except metadata.PackageNotFoundError:
+        version_file = Path(__file__).resolve().parents[1] / "VERSION"
+        if version_file.is_file():
+            return version_file.read_text(encoding="utf-8").strip()
+        return "0.0.0+local"
 
 
 def _planfile():
@@ -28,6 +39,12 @@ def _tickets(project):
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="urirun-work")
+    ap.add_argument(
+        "-V",
+        "--version",
+        action="version",
+        version=f"%(prog)s {_package_version()}",
+    )
     ap.add_argument("cmd", choices=["ready", "lanes", "run"])
     ap.add_argument("--project", default=os.path.expanduser("~/github/if-uri"))
     ap.add_argument("--max-workers", type=int, default=6)
