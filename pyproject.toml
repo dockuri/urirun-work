@@ -16,8 +16,8 @@ urirun-work = "urirun_work.cli:main"
 include = ["urirun_work*"]
 
 [tool.wellmanifest]
-standard = "0.20.35"
-revision = "cfaa0bf0ea6b0e7349fed0bb62b5ce15792d687d"
+standard = "0.20.165"
+revision = "d757476c2df0e8d100ad257b2242dd9bb80c12d1"
 gate = "project/governance-check.sh"
 
 [tool.pytest.ini_options]
